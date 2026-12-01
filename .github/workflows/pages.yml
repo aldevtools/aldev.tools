@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # The mounted manuals are fetched at each repository's main, but only when this
+  # workflow runs. Without a schedule, a docs change in a tool repository stays
+  # unpublished until someone pushes here. Rebuild every day.
+  schedule:
+    - cron: '17 4 * * *'
 
 permissions:
   contents: read
